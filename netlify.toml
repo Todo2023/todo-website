@@ -14,3 +14,12 @@
   from = "/admin"
   to = "/admin/"
   status = 301
+
+# コラム「投資家に響くエクイティストーリーの作り方」は2026/12/7に公開を取り下げ、
+# 下書きに戻した（主軸をコラム①1本に一本化する方針転換のため）。
+# 旧URLへのアクセスはコラム①へ301リダイレクトする。
+[[redirects]]
+  from = "/column/2026-12-07-equity-story/"
+  to = "/column/2026-12-07-funding-strength-placement/"
+  status = 301
+  force = true

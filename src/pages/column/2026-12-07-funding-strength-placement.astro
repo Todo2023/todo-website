@@ -11,10 +11,21 @@
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site.mjs';
 import { getEntry, render } from 'astro:content';
-import Consultation from '../../components/Consultation.astro';
+import Photo from '../../components/Photo.astro';
 
 const post = await getEntry('column', '2026-12-07-funding-strength-placement');
 const { Content } = await render(post);
+
+// このページだけの相談ブロック見出し・リード文（トーンガイドv1に合わせたもの）。
+// 事実項目（費用・時間・形式・当日の流れ・お断り条件）は site.consultation をそのまま使い、
+// 見出し・リード文だけこのページ専用に差し替える（共有コンポーネント Consultation.astro は無変更）。
+const c = site.consultation;
+const consultCopy = {
+  title: 'まずは30分、論点を整理します。',
+  lead:
+    'まだ論点が言葉になっていない段階でも構いません。' +
+    '30分お話をうかがい、論点を整理したうえで、お手伝いできることをお伝えします。',
+};
 
 const d = post.data.date;
 const fmt = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
@@ -58,7 +69,39 @@ const articleLd = {
     </div>
   </section>
 
-  <Consultation variant="dark" />
+  <section class="section section--dark">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow eyebrow--on-dark">{c.label}</span>
+        <h2>{consultCopy.title}</h2>
+        <p class="lede">{consultCopy.lead}</p>
+
+        <dl class="facts">
+          {c.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p class="subhead">当日の流れ</p>
+        <ol class="flow">
+          {c.flow.map((step) => <li>{step}</li>)}
+        </ol>
+
+        <p class="consult-note">{c.note}</p>
+
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">
+            {c.ctaLabel}
+          </a>
+        </div>
+      </div>
+
+      <Photo photo={site.photos.consult} />
+    </div>
+  </section>
 </Base>
 
 <style>
