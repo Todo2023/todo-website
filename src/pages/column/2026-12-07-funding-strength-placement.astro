@@ -1,0 +1,157 @@
+---
+/*
+ * 「資金調達で『自社の強み』が言語化できない経営者へ」専用ページ。
+ *
+ * 2026/12/7、このコラムともう1本（エクイティストーリー）の2ページだけを、
+ * 最終形v1の仮置き配色（濃紺＋金茶）に寄せたデザインで出し直す依頼により作成。
+ * サイト全体のデザイン（ヘッダー・フッター・他のコラム・他ページ）は変更していない。
+ * 本文・内部リンク・CTAリンク・メタ説明文・構造化データは既存の仕組み（[...slug].astro と
+ * 同じ組み立て）をそのまま使い、見た目だけをこのページ専用のスタイルに差し替えている。
+ */
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site.mjs';
+import { getEntry, render } from 'astro:content';
+import Consultation from '../../components/Consultation.astro';
+
+const post = await getEntry('column', '2026-12-07-funding-strength-placement');
+const { Content } = await render(post);
+
+const d = post.data.date;
+const fmt = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.summary ?? post.data.title,
+  datePublished: d.toISOString().slice(0, 10),
+  dateModified: d.toISOString().slice(0, 10),
+  inLanguage: 'ja',
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': new URL(`/column/${post.id}/`, site.url).href,
+  },
+  image: new URL('/ogp.png', site.url).href,
+};
+---
+
+<Base
+  schemas={[articleLd]}
+  path={`/column/${post.id}/`}
+  title={post.data.title}
+  description={post.data.summary ?? post.data.title}
+>
+  <section class="v1col-hero">
+    <div class="wrap">
+      <span class="v1col-eyebrow">Column・最終形v1デザイン検証</span>
+      <h1>{post.data.title}</h1>
+      <p class="v1col-date"><time datetime={d.toISOString().slice(0, 10)}>{fmt}</time></p>
+    </div>
+  </section>
+
+  <section class="v1col-body">
+    <div class="wrap v1col-prose">
+      <Content />
+      <p class="v1col-back"><a href="/column/">← コラム一覧へ</a></p>
+    </div>
+  </section>
+
+  <Consultation variant="dark" />
+</Base>
+
+<style>
+  /*
+   * このページ専用のスタイル。クラス名はすべて v1col- で始めており、
+   * 他のページ・既存コラムには影響しない（global.css は変更していない）。
+   */
+  .v1col-hero {
+    background: #16213e;
+    color: #fff;
+    padding: 56px 20px 44px;
+    text-align: center;
+  }
+  .v1col-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #c9a227;
+    margin-bottom: 14px;
+  }
+  .v1col-hero h1 {
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.6;
+    margin: 0 0 14px;
+    color: #fff;
+  }
+  .v1col-date time {
+    font-size: 13px;
+    color: #aeb6cf;
+  }
+  .v1col-body {
+    background: #fff;
+  }
+  .v1col-prose {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #333;
+  }
+  .v1col-prose :global(h2) {
+    color: #16213e;
+    font-size: 19px;
+    margin: 40px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #c9a227;
+  }
+  .v1col-prose :global(p) {
+    margin: 0 0 20px;
+  }
+  .v1col-prose :global(ul),
+  .v1col-prose :global(ol) {
+    margin: 0 0 20px;
+    padding-left: 1.4em;
+  }
+  .v1col-prose :global(li) {
+    margin-bottom: 8px;
+  }
+  .v1col-prose :global(strong) {
+    color: #16213e;
+  }
+  .v1col-prose :global(a) {
+    color: #9a7d1e;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  /* 本文末尾のCTAリンク一覧（最後の<ul>）だけを、金茶のボタン風に */
+  .v1col-prose :global(ul:last-of-type) {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .v1col-prose :global(ul:last-of-type li) {
+    margin: 0;
+  }
+  .v1col-prose :global(ul:last-of-type a) {
+    display: inline-block;
+    background: #c9a227;
+    color: #16213e;
+    padding: 10px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .v1col-back {
+    margin-top: 40px;
+  }
+  .v1col-back a {
+    color: #16213e;
+  }
+</style>
