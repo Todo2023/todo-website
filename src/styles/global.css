@@ -4,38 +4,35 @@
  */
 
 :root {
-  /* ロゴの3色から起こしたパレット。
-     青(#4a6a9d) × 紫(#6b2fa0)、重なりの濃紺(#1d1745)。
-     2026年10月のデザイン変更で、差し色をマゼンタから紫に寄せました。 */
+  /* 最終形v1のパレット（2026/12/7、サイト全体に統一）。
+     濃紺基調＋白・淡いグレー、差し色は金茶1色のみ（行動を後押ししたい箇所に限定）。
+     色の確定自体は12/9のデザイナー打ち合わせ後で、これは暫定正本。 */
 
   /* 明るい面 ------------------------------------------------------- */
-  --surface: #fdfcff;       /* 基本の背景（わずかに紫みのある白） */
-  --surface-2: #f2edfb;     /* 淡い紫の帯 */
-  --surface-sky: #eaf3fd;   /* 空色の帯 */
+  --surface: #ffffff;       /* 基本の背景（白） */
+  --surface-2: #f7f6f1;     /* 淡いグレー（クリーム寄り）の帯 */
+  --surface-sky: #f7f6f1;   /* （未使用。surface-2と同じにしてあります） */
 
   /* 文字 ----------------------------------------------------------- */
-  --ink: #1d1745;           /* 本文（ロゴの交差色を文字に使う） */
-  --ink-muted: #4b4868;     /* 補足 */
+  --ink: #16213e;           /* 本文・見出し（濃紺） */
+  --ink-muted: #5c6478;     /* 補足 */
 
-  /* 差し色：紫 ------------------------------------------------------ */
-  --accent: #6b2fa0;        /* 強調・ボタン・リンク（白地で7.95） */
-  --accent-hover: #55247f;  /* ボタンを押せる状態で色が変わるときの色 */
-  --accent-pale: #c9b6ec;   /* 線・飾りだけに使う。★文字には使わない */
+  /* 差し色：金茶 ------------------------------------------------------ */
+  --accent: #c9a227;        /* 強調・ボタン・リンク。行動を後押ししたい箇所に限定 */
+  --accent-hover: #9a7d1e;  /* ボタンを押せる状態で色が変わるときの色 */
+  --accent-pale: #e6d9ad;   /* 線・飾りだけに使う。★文字には使わない */
 
-  /* ロゴの青 ------------------------------------------------------- */
-  --brand: #4a6a9d;
-  --brand-deep: #2d4368;
+  /* 濃紺（ヘッダー・ヒーロー・フッターなどの帯に使う） ------------------- */
+  --brand: #16213e;
+  --brand-deep: #101729;    /* フッターなど、より濃い帯に使う */
+
+  /* 濃紺の帯の上の文字色 ------------------------------------------------ */
+  --ink-on-dark: #ffffff;
+  --ink-muted-on-dark: rgba(255, 255, 255, 0.78);
+  --line-on-dark: rgba(255, 255, 255, 0.2);
 
   /* 罫線 ----------------------------------------------------------- */
-  --line: #e4e0f0;
-
-  /* 混合色（帯の背景グラデーションに使う5色）
-     どれも明度90%以上。濃くしないこと。 */
-  --mix-sky: #dcebfb;
-  --mix-violet: #e9defa;
-  --mix-sakura: #fbe6ef;
-  --mix-mint: #e2f4ee;
-  --mix-cream: #fdf1dc;
+  --line: #e3e6ee;
 
   /* 閲覧者の端末がダークモードでも、明るい配色のまま表示する。
      明るさはこのサイトのデザインの土台なので、端末の設定で暗くしない。
@@ -112,23 +109,20 @@ p:last-child { margin-bottom: 0; }
 
 .section { padding: clamp(72px, 11vw, 140px) 0; }
 .section--tint { background: var(--surface-2); }
-/* もとは濃紺の帯。2026年10月に明るい混合色へ変更しました（クラス名は据え置き）。 */
+/* 濃紺の帯。2026年10月に明るい混合色へ変更していましたが、
+   最終形v1への統一（2026/12/7）で濃紺に戻しました（クラス名は据え置き）。 */
 .section--dark {
-  color: var(--ink);
-  background:
-    radial-gradient(60% 80% at 100% 100%, var(--mix-sakura) 0%, transparent 70%),
-    radial-gradient(55% 70% at 0% 0%, var(--mix-violet) 0%, transparent 70%),
-    radial-gradient(40% 60% at 60% 30%, var(--mix-sky) 0%, transparent 70%),
-    #f5f0fc;
+  color: var(--ink-on-dark);
+  background: var(--brand);
 }
-.section--dark h2, .section--dark h3 { color: var(--ink); }
+.section--dark h2, .section--dark h3 { color: var(--ink-on-dark); }
 
 .lede {
   font-size: clamp(1.02rem, 1.7vw, 1.2rem);
   color: var(--ink-muted);
   max-width: 34em;
 }
-.section--dark .lede { color: var(--ink-muted); }
+.section--dark .lede { color: var(--ink-muted-on-dark); }
 
 /* ボタン ------------------------------------------------------------- */
 .btn {
@@ -144,12 +138,21 @@ p:last-child { margin-bottom: 0; }
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn::after { content: '→'; font-weight: 400; }
-.btn--primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn--primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--ink); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
-.btn--on-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn--on-dark:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* 濃紺の帯（ヒーローなど）の上に置くときは、白文字・半透明の枠にする */
+.section--dark .btn--ghost, .hero .btn--ghost {
+  color: var(--ink-on-dark);
+  border-color: var(--line-on-dark);
+}
+.section--dark .btn--ghost:hover, .hero .btn--ghost:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn--on-dark { background: transparent; color: var(--ink-on-dark); border-color: var(--line-on-dark); }
+.btn--on-dark:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2.4em; }
 
 /* ヘッダー ----------------------------------------------------------- */
@@ -157,9 +160,9 @@ p:last-child { margin-bottom: 0; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(253, 252, 255, 0.92);
+  background: rgba(22, 33, 62, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-on-dark);
 }
 .site-header__inner {
   display: flex;
@@ -173,7 +176,7 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--ink-on-dark);
   line-height: 1.15;
 }
 .site-logo__text { display: flex; flex-direction: column; }
@@ -182,12 +185,12 @@ p:last-child { margin-bottom: 0; }
   font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: 0.22em;
-  color: var(--brand);
+  color: var(--ink-on-dark);
 }
 .site-logo__sub {
   font-size: 0.62rem;
   letter-spacing: 0.2em;
-  color: var(--ink-muted);
+  color: var(--ink-muted-on-dark);
   margin-top: 2px;
 }
 .site-nav ul {
@@ -201,14 +204,14 @@ p:last-child { margin-bottom: 0; }
 .site-nav a {
   display: inline-block;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--ink-muted-on-dark);
   font-size: 0.88rem;
   font-weight: 600;
   padding: 6px 0;
   border-bottom: 1px solid transparent;
 }
 .site-nav a:hover, .site-nav a[aria-current='page'] {
-  color: var(--brand);
+  color: var(--ink-on-dark);
   border-bottom-color: var(--accent);
 }
 /* ヘッダー右端の相談ボタン */
@@ -218,14 +221,14 @@ p:last-child { margin-bottom: 0; }
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   background: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 9px 20px;
   white-space: nowrap;
 }
-.site-header__cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.site-header__cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--ink); }
 .site-header__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 760px) {
@@ -281,38 +284,33 @@ p:last-child { margin-bottom: 0; }
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   background: var(--accent);
   border-radius: 999px;
   padding: 11px 22px;
 }
-.cta-bar__btn:hover { background: var(--accent-hover); color: #fff; }
+.cta-bar__btn:hover { background: var(--accent-hover); color: var(--ink); }
 /* ボタンが本文の末尾に重ならないようにする */
 @media (max-width: 760px) { body { padding-bottom: 68px; } }
 
 /* ヒーロー ----------------------------------------------------------- */
-/* 空色から淡い紫へ。文字は重ねず、写真は下の別枠に置きます。 */
+/* 最終形v1への統一（2026/12/7）：濃紺の帯に白文字。写真は下の別枠に置きます。 */
 .hero {
   position: relative;
-  color: var(--ink);
+  color: var(--ink-on-dark);
   padding: clamp(72px, 11vw, 136px) 0 clamp(48px, 7vw, 88px);
   overflow: hidden;
-  background:
-    radial-gradient(60% 70% at 85% 10%, var(--mix-sakura) 0%, transparent 70%),
-    radial-gradient(55% 60% at 10% 0%, var(--mix-sky) 0%, transparent 70%),
-    radial-gradient(50% 50% at 60% 45%, var(--mix-violet) 0%, transparent 72%),
-    radial-gradient(40% 40% at 5% 55%, var(--mix-cream) 0%, transparent 70%),
-    linear-gradient(180deg, #f7f6fe 0%, var(--surface) 100%);
+  background: var(--brand);
 }
 .hero > .wrap { position: relative; }
 .hero__leadin {
   font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-  color: var(--ink-muted);
+  color: var(--accent);
   letter-spacing: 0.06em;
   margin-bottom: 0.9em;
 }
 .hero h1 {
-  color: var(--ink);
+  color: var(--ink-on-dark);
   font-size: clamp(2.4rem, 7.2vw, 5.6rem);
   line-height: 1.22;
   letter-spacing: 0.02em;
@@ -320,24 +318,21 @@ p:last-child { margin-bottom: 0; }
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero__lead {
-  color: var(--ink-muted);
+  color: var(--ink-muted-on-dark);
   max-width: 34em;
   font-size: clamp(1rem, 1.6vw, 1.12rem);
   margin: 1.6em 0 0;
 }
 
 /* ページ見出し ------------------------------------------------------- */
+/* こちらも最終形v1への統一（2026/12/7）で濃紺の帯に。 */
 .page-head {
-  background:
-    radial-gradient(55% 80% at 100% 0%, var(--mix-sakura) 0%, transparent 70%),
-    radial-gradient(55% 80% at 0% 0%, var(--mix-sky) 0%, transparent 70%),
-    radial-gradient(45% 60% at 60% 100%, var(--mix-violet) 0%, transparent 72%),
-    #f7f6fe;
-  color: var(--ink);
+  background: var(--brand);
+  color: var(--ink-on-dark);
   padding: clamp(64px, 11vw, 116px) 0 clamp(48px, 8vw, 84px);
 }
-.page-head h1 { color: var(--ink); }
-.page-head p { color: var(--ink-muted); max-width: 38em; margin-bottom: 0; }
+.page-head h1 { color: var(--ink-on-dark); }
+.page-head p { color: var(--ink-muted-on-dark); max-width: 38em; margin-bottom: 0; }
 
 /* 番号つきの流れ（パーパス→成長機会→実践） --------------------------- */
 .steps { display: grid; gap: 0; margin-top: 3em; }
@@ -348,9 +343,9 @@ p:last-child { margin-bottom: 0; }
   border-top: 1px solid var(--line);
   align-items: start;
 }
-.section--dark .step { border-top-color: var(--line); }
+.section--dark .step { border-top-color: var(--line-on-dark); }
 .steps > .step:last-child { border-bottom: 1px solid var(--line); }
-.section--dark .steps > .step:last-child { border-bottom-color: var(--line); }
+.section--dark .steps > .step:last-child { border-bottom-color: var(--line-on-dark); }
 @media (min-width: 800px) {
   .step { grid-template-columns: 5.5rem 15rem 1fr; }
 }
@@ -363,7 +358,7 @@ p:last-child { margin-bottom: 0; }
 }
 .step__title { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
 .step__body { margin: 0; color: var(--ink-muted); }
-.section--dark .step__body { color: var(--ink-muted); }
+.section--dark .step__body { color: var(--ink-muted-on-dark); }
 
 /* カード ------------------------------------------------------------- */
 .grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
@@ -405,18 +400,18 @@ p:last-child { margin-bottom: 0; }
 
 /* 職歴・実績のリスト */
 .record { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.section--dark .record { border-top-color: var(--line); }
+.section--dark .record { border-top-color: var(--line-on-dark); }
 .record > li {
   display: grid;
   gap: 8px 40px;
   padding: 24px 2px;
   border-bottom: 1px solid var(--line);
 }
-.section--dark .record > li { border-bottom-color: var(--line); }
+.section--dark .record > li { border-bottom-color: var(--line-on-dark); }
 @media (min-width: 800px) { .record > li { grid-template-columns: 22em 1fr; } }
 .record__org { font-weight: 700; margin: 0; }
 .record__roles { margin: 0; padding: 0; list-style: none; color: var(--ink-muted); }
-.section--dark .record__roles { color: var(--ink-muted); }
+.section--dark .record__roles { color: var(--ink-muted-on-dark); }
 .record__roles li { position: relative; padding-left: 1.1em; }
 .record__roles li::before {
   content: '';
@@ -444,7 +439,7 @@ p:last-child { margin-bottom: 0; }
 /* お知らせ ----------------------------------------------------------- */
 .news-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .news-list li { border-bottom: 1px solid var(--line); }
-.section--dark .news-list, .section--dark .news-list li { border-color: var(--line); }
+.section--dark .news-list, .section--dark .news-list li { border-color: var(--line-on-dark); }
 .news-list a {
   display: grid;
   gap: 2px 32px;
@@ -460,7 +455,7 @@ p:last-child { margin-bottom: 0; }
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
-.section--dark .news-list time { color: var(--ink-muted); }
+.section--dark .news-list time { color: var(--ink-muted-on-dark); }
 
 /* 本文ブロック ------------------------------------------------------- */
 .prose { max-width: 42em; }
@@ -482,16 +477,17 @@ p:last-child { margin-bottom: 0; }
 .form-embed > p { margin-top: 14px; font-size: 0.88rem; color: var(--ink-muted); }
 
 /* フッター ----------------------------------------------------------- */
+/* 最終形v1への統一（2026/12/7）：見本どおり、より濃い濃紺の帯に。 */
 .site-footer {
-  background: #fff;
-  color: var(--ink-muted);
-  border-top: 1px solid var(--line);
+  background: var(--brand-deep);
+  color: var(--ink-muted-on-dark);
+  border-top: 1px solid var(--line-on-dark);
   padding: clamp(56px, 8vw, 88px) 0 32px;
 }
-.site-footer a { color: var(--ink); overflow-wrap: anywhere; }
+.site-footer a { color: var(--ink-on-dark); overflow-wrap: anywhere; }
 .site-footer a:hover { color: var(--accent); }
 .site-footer h2 {
-  color: var(--ink);
+  color: var(--ink-on-dark);
   font-size: 0.72rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -505,7 +501,7 @@ p:last-child { margin-bottom: 0; }
 .site-footer__legal {
   margin-top: 56px;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-on-dark);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
@@ -513,7 +509,7 @@ p:last-child { margin-bottom: 0; }
 /* 補助 --------------------------------------------------------------- */
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: var(--accent); color: #fff; padding: 12px 20px; font-weight: 700;
+  background: var(--accent); color: var(--ink); padding: 12px 20px; font-weight: 700;
 }
 .skip-link:focus { left: 0; }
 
@@ -529,8 +525,8 @@ p:last-child { margin-bottom: 0; }
 }
 .section--tint .tags li { background: var(--surface-2); }
 .section--dark .tags li {
-  border-color: var(--line);
-  color: var(--ink-muted);
+  border-color: var(--line-on-dark);
+  color: var(--ink-muted-on-dark);
   background: transparent;
 }
 
@@ -556,11 +552,11 @@ p:last-child { margin-bottom: 0; }
   place-items: center;
   width: 42px;
   height: 42px;
-  color: var(--ink);
-  border: 1px solid var(--line);
+  color: var(--ink-muted-on-dark);
+  border: 1px solid var(--line-on-dark);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.social a:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
 /* 経歴の帯（トップページ） -------------------------------------------- */
 .creds {
@@ -632,7 +628,7 @@ p:last-child { margin-bottom: 0; }
   padding: 22px 24px;
 }
 .section--tint .facts > div { background: var(--surface-2); }
-.section--dark .facts { background: var(--line); border-color: var(--line); }
+.section--dark .facts { background: var(--line-on-dark); border-color: var(--line-on-dark); }
 .section--dark .facts > div { background: rgba(255, 255, 255, 0.9); }
 .facts dt {
   font-size: 0.72rem;
@@ -648,6 +644,8 @@ p:last-child { margin-bottom: 0; }
   font-weight: 700;
   line-height: 1.5;
 }
+/* .facts > div はダークセクションでも白地のカードのため、文字はinkのまま */
+.section--dark .facts dd { color: var(--ink); }
 
 /* 無料相談：当日の流れ -------------------------------------------------- */
 .flow {
@@ -663,7 +661,7 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 0.9em;
   color: var(--ink-muted);
 }
-.section--dark .flow li { color: var(--ink-muted); }
+.section--dark .flow li { color: var(--ink-muted-on-dark); }
 .flow li::before {
   content: counter(flow);
   position: absolute;
@@ -687,7 +685,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
   max-width: 44em;
 }
-.section--dark .consult-note { color: var(--ink-muted); }
+.section--dark .consult-note { color: var(--ink-muted-on-dark); }
 
 /* カード内の小ラベル（役割名など） ------------------------------------ */
 .card__label {
@@ -705,7 +703,7 @@ p:last-child { margin-bottom: 0; }
   padding: 0;
   border-top: 1px solid var(--line);
 }
-.section--dark .areas { border-top-color: var(--line); }
+.section--dark .areas { border-top-color: var(--line-on-dark); }
 .areas > li {
   display: grid;
   gap: 10px 48px;
@@ -713,12 +711,12 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--line);
   align-items: start;
 }
-.section--dark .areas > li { border-bottom-color: var(--line); }
+.section--dark .areas > li { border-bottom-color: var(--line-on-dark); }
 @media (min-width: 860px) {
   .areas > li { grid-template-columns: 22em 1fr; }
 }
 .areas h3 { margin: 0 0 0.4em; color: var(--brand-deep); }
-.section--dark .areas h3 { color: var(--ink); }
+.section--dark .areas h3 { color: var(--ink-on-dark); }
 .areas__from {
   margin: 0;
   font-size: 0.78rem;
@@ -728,7 +726,7 @@ p:last-child { margin-bottom: 0; }
 }
 .section--dark .areas__from { color: var(--accent); }
 .areas__body { margin: 0; color: var(--ink-muted); }
-.section--dark .areas__body { color: var(--ink-muted); }
+.section--dark .areas__body { color: var(--ink-muted-on-dark); }
 
 /* 職歴の在籍期間 -------------------------------------------------------- */
 .record__period {
@@ -737,7 +735,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
-.section--dark .record__period { color: var(--ink-muted); }
+.section--dark .record__period { color: var(--ink-muted-on-dark); }
 
 /* よくあるご質問 -------------------------------------------------------- */
 .faq { margin: 2.8em 0 0; border-top: 1px solid var(--line); }
@@ -771,7 +769,7 @@ p:last-child { margin-bottom: 0; }
   color: var(--ink-muted);
   letter-spacing: 0.01em;
 }
-.section--dark .h2-note { color: var(--ink-muted); }
+.section--dark .h2-note { color: var(--ink-muted-on-dark); }
 
 /* ===================================================================== */
 /*  2026年10月のデザイン変更で追加した部品                                */
@@ -783,10 +781,7 @@ p:last-child { margin-bottom: 0; }
   margin: 0;
   border-radius: 6px;
   overflow: hidden;
-  background:
-    radial-gradient(70% 80% at 0% 0%, var(--mix-sky) 0%, transparent 70%),
-    radial-gradient(70% 80% at 100% 100%, var(--mix-sakura) 0%, transparent 70%),
-    var(--mix-violet);
+  background: var(--surface-2);
 }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* ヒーローの下に単独で置くときの余白 */
@@ -794,10 +789,7 @@ p:last-child { margin-bottom: 0; }
 
 /* コンセプト（縦書きの明朝コピー） -------------------------------------- */
 .concept {
-  background:
-    radial-gradient(45% 70% at 95% 50%, var(--mix-violet) 0%, transparent 70%),
-    radial-gradient(40% 60% at 70% 100%, var(--mix-sakura) 0%, transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 .concept .wrap {
   display: grid;
@@ -832,11 +824,7 @@ p:last-child { margin-bottom: 0; }
 
 /* こんなお悩みはありませんか -------------------------------------------- */
 .worry {
-  background:
-    radial-gradient(60% 80% at 0% 0%, var(--mix-sky) 0%, transparent 70%),
-    radial-gradient(50% 70% at 100% 20%, var(--mix-violet) 0%, transparent 70%),
-    radial-gradient(50% 60% at 50% 110%, var(--mix-mint) 0%, transparent 70%),
-    #f6f3fc;
+  background: var(--surface-2);
 }
 .worry-list { list-style: none; margin: 2.4em 0 0; padding: 0; display: grid; gap: 14px; }
 .worry-item {
@@ -844,7 +832,7 @@ p:last-child { margin-bottom: 0; }
   grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--surface);
   border-radius: 6px;
   padding: 22px 26px;
 }
@@ -892,7 +880,7 @@ p:last-child { margin-bottom: 0; }
 
 /* サービス一覧の最後に置く案内カード ------------------------------------- */
 .card--note {
-  background: linear-gradient(135deg, var(--mix-violet), var(--mix-sakura));
+  background: var(--surface-2);
 }
 .card--note p { color: var(--ink); }
 

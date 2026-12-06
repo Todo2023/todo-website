@@ -3,6 +3,7 @@
  * ロゴマーク。同じチェックマークを横にずらして2本重ね、
  * 交差部分が濃く沈む（mix-blend-mode: multiply）。
  * 色を変えたいときは、下の２つの stroke の値を変えてください。
+ * 2026/12/7、最終形v1への統一にあわせ、紫・青から濃紺・金茶に変更しました。
  */
 const { size = 34, title = '合同会社To do' } = Astro.props;
 
@@ -20,9 +21,14 @@ const CHECK = 'M18 50 L44 78 L96 20';
   fill="none"
 >
   <g stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
-    <!-- 紫のチェック（左にずらす） -->
-    <path d={CHECK} stroke="#6b2fa0" transform="translate(-15 0)" style="mix-blend-mode: multiply" />
-    <!-- 青いチェック -->
-    <path d={CHECK} stroke="#4a6a9d" style="mix-blend-mode: multiply" />
+    <!--
+      ヘッダーなど濃紺の背景の上に置くロゴのため、白地を前提にした
+      mix-blend-mode: multiply（重なりが濃く沈む効果）は使わず、
+      金茶と白の2本を単純に重ねています（2026/12/7、最終形v1への統一）。
+    -->
+    <!-- 金茶のチェック（左にずらす） -->
+    <path d={CHECK} stroke="#c9a227" transform="translate(-15 0)" />
+    <!-- 白いチェック -->
+    <path d={CHECK} stroke="#ffffff" />
   </g>
 </svg>

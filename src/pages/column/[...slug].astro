@@ -5,14 +5,10 @@ import { getCollection, render } from 'astro:content';
 import Consultation from '../../components/Consultation.astro';
 
 // src/content/column/ の .md ファイル1つにつき1ページを作る。
-// 下の1本（最終形v1デザインの検証用）は専用ページ（src/pages/column/2026-12-07-*.astro）で
-// 個別に出しているため、ここでは除外する（重複ルート防止・2026/12/7）。
+// サイト全体が最終形v1のデザインに統一されたため（2026/12/7）、
+// 専用ページへの切り出しは行わず、すべてこのテンプレート1本で出す。
 export async function getStaticPaths() {
-  const v1DesignSlugs = ['2026-12-07-funding-strength-placement'];
-  const posts = await getCollection(
-    'column',
-    ({ id, data }) => !data.draft && !v1DesignSlugs.includes(id)
-  );
+  const posts = await getCollection('column', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
