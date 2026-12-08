@@ -92,6 +92,7 @@ const embedUrl = canEmbed
           <h2>フォームから申し込む</h2>
           <p>送信前に<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
           <iframe
+            id="contact-form-iframe"
             src={embedUrl}
             title="お問い合わせフォーム"
             loading="lazy"
@@ -101,6 +102,32 @@ const embedUrl = canEmbed
             うまく表示されない場合は
             <a href={formUrl} target="_blank" rel="noopener">こちらから別ページで開けます</a>。
           </p>
+          {/*
+            GA4計測：埋め込みGoogleフォームは別ドメイン（docs.google.com）のため、
+            送信内容そのものはJSから読めない。ただし送信が完了すると、Googleフォームが
+            iframe内で「送信完了」画面へ遷移し、iframeの load イベントが再度発火する。
+            この「2回目以降のload」を送信完了の代理シグナルとして1イベントだけ計測する。
+            （厳密な送信完了の保証ではなく近似値。詳細はプロジェクトナレッジの
+            「HP広報_GA4計測_お問い合わせフォーム対応.md」参照）
+          */}
+          <script is:inline>
+            (function () {
+              var iframe = document.getElementById('contact-form-iframe');
+              if (!iframe) return;
+              var loadCount = 0;
+              var fired = false;
+              iframe.addEventListener('load', function () {
+                loadCount += 1;
+                if (loadCount > 1 && !fired && window.gtag) {
+                  fired = true;
+                  window.gtag('event', 'contact_form_submit', {
+                    event_category: 'contact',
+                    event_label: 'google_form_embed',
+                  });
+                }
+              });
+            })();
+          </script>
         </div>
       )}
 
