@@ -91,8 +91,16 @@ const embedUrl = canEmbed
         <div class="form-embed">
           <h2>フォームから申し込む</h2>
           <p>送信前に<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
+          {/*
+            GA4計測について：以前はこのiframeの load 再発火を送信完了の代理シグナルとして
+            使う実装を試したが、本番で検証したところ発火しないことが確認された（Googleフォーム側が
+            送信後にページ全体を再読み込みしておらず、別ドメイン(docs.google.com)のiframeである以上
+            JS側からも内部の状態を読み取れないため）。そのため、その実装は撤去した。
+            送信完了の計測は、Googleフォーム側のApps ScriptからGA4 Measurement Protocolへ
+            直接送信する方式に切り替える。サイト側の変更は不要。詳細・設定手順はプロジェクトナレッジの
+            「HP広報_GA4計測_お問い合わせフォーム対応.md」を参照。
+          */}
           <iframe
-            id="contact-form-iframe"
             src={embedUrl}
             title="お問い合わせフォーム"
             loading="lazy"
@@ -102,32 +110,6 @@ const embedUrl = canEmbed
             うまく表示されない場合は
             <a href={formUrl} target="_blank" rel="noopener">こちらから別ページで開けます</a>。
           </p>
-          {/*
-            GA4計測：埋め込みGoogleフォームは別ドメイン（docs.google.com）のため、
-            送信内容そのものはJSから読めない。ただし送信が完了すると、Googleフォームが
-            iframe内で「送信完了」画面へ遷移し、iframeの load イベントが再度発火する。
-            この「2回目以降のload」を送信完了の代理シグナルとして1イベントだけ計測する。
-            （厳密な送信完了の保証ではなく近似値。詳細はプロジェクトナレッジの
-            「HP広報_GA4計測_お問い合わせフォーム対応.md」参照）
-          */}
-          <script is:inline>
-            (function () {
-              var iframe = document.getElementById('contact-form-iframe');
-              if (!iframe) return;
-              var loadCount = 0;
-              var fired = false;
-              iframe.addEventListener('load', function () {
-                loadCount += 1;
-                if (loadCount > 1 && !fired && window.gtag) {
-                  fired = true;
-                  window.gtag('event', 'contact_form_submit', {
-                    event_category: 'contact',
-                    event_label: 'google_form_embed',
-                  });
-                }
-              });
-            })();
-          </script>
         </div>
       )}
 
