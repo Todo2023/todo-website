@@ -4,27 +4,28 @@
  */
 
 :root {
-  /* 最終形v1のパレット（2026/12/7、サイト全体に統一）。
-     濃紺基調＋白・淡いグレー、差し色は金茶1色のみ（行動を後押ししたい箇所に限定）。
-     色の確定自体は12/9のデザイナー打ち合わせ後で、これは暫定正本。 */
+  /* 最終形v1の正本パレット（2026/12/10、トド／Muse側の実物仕様に統一）。
+     濃紺基調＋白・淡いグレー、差し色は金茶1色のみ（行動を後押ししたい箇所に限定）。 */
 
   /* 明るい面 ------------------------------------------------------- */
   --surface: #ffffff;       /* 基本の背景（白） */
-  --surface-2: #f7f6f1;     /* 淡いグレー（クリーム寄り）の帯 */
-  --surface-sky: #f7f6f1;   /* （未使用。surface-2と同じにしてあります） */
+  --surface-2: #F3F5F8;     /* 背景の淡グレー */
+  --surface-sky: #F3F5F8;   /* （未使用。surface-2と同じにしてあります） */
+  --surface-brand-pale: #E8EDF3; /* 紺の淡色。写真枠の背景などに使う */
 
   /* 文字 ----------------------------------------------------------- */
-  --ink: #16213e;           /* 本文・見出し（濃紺） */
-  --ink-muted: #5c6478;     /* 補足 */
+  --ink: #182230;           /* 文字（本文・見出しの基本色） */
+  --ink-body: #3D4756;      /* 本文 */
+  --ink-muted: #6B7686;     /* 補助テキスト */
 
   /* 差し色：金茶 ------------------------------------------------------ */
-  --accent: #c9a227;        /* 強調・ボタン・リンク。行動を後押ししたい箇所に限定 */
-  --accent-hover: #9a7d1e;  /* ボタンを押せる状態で色が変わるときの色 */
-  --accent-pale: #e6d9ad;   /* 線・飾りだけに使う。★文字には使わない */
+  --accent: #A67C3D;        /* 強調・ボタン・リンク。行動を後押ししたい箇所に限定 */
+  --accent-hover: #8C6530;  /* ボタンを押せる状態で色が変わるときの色 */
+  --accent-pale: #F5ECDC;   /* 線・飾りだけに使う。★文字には使わない */
 
   /* 濃紺（ヘッダー・ヒーロー・フッターなどの帯に使う） ------------------- */
-  --brand: #16213e;
-  --brand-deep: #101729;    /* フッターなど、より濃い帯に使う */
+  --brand: #0E2A47;
+  --brand-deep: #0A1F36;    /* フッターなど、より濃い帯に使う */
 
   /* 濃紺の帯の上の文字色 ------------------------------------------------ */
   --ink-on-dark: #ffffff;
@@ -32,7 +33,7 @@
   --line-on-dark: rgba(255, 255, 255, 0.2);
 
   /* 罫線 ----------------------------------------------------------- */
-  --line: #e3e6ee;
+  --line: #D9DEE6;
 
   /* 閲覧者の端末がダークモードでも、明るい配色のまま表示する。
      明るさはこのサイトのデザインの土台なので、端末の設定で暗くしない。
@@ -138,8 +139,10 @@ p:last-child { margin-bottom: 0; }
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .btn::after { content: '→'; font-weight: 400; }
-.btn--primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }
-.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--ink); }
+/* 金茶背景(#A67C3D)は --ink(#182230)だと4.25:1でAA(4.5:1)をわずかに下回るため、
+   ボタン文字のみ黒に近い色にして5.5:1超を確保する（2026/12/10） */
+.btn--primary { background: var(--accent); color: #000000; border-color: var(--accent); }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #000000; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
 /* 濃紺の帯（ヒーローなど）の上に置くときは、白文字・半透明の枠にする */
@@ -323,6 +326,13 @@ p:last-child { margin-bottom: 0; }
   font-size: clamp(1rem, 1.6vw, 1.12rem);
   margin: 1.6em 0 0;
 }
+.hero__notice {
+  color: var(--ink-muted-on-dark);
+  font-size: 0.86rem;
+  max-width: 34em;
+  margin: 1.4em 0 0;
+}
+.hero__notice b { color: var(--ink-on-dark); }
 
 /* ページ見出し ------------------------------------------------------- */
 /* こちらも最終形v1への統一（2026/12/7）で濃紺の帯に。 */
@@ -786,6 +796,18 @@ p:last-child { margin-bottom: 0; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* ヒーローの下に単独で置くときの余白 */
 .photo-band { padding: 0 0 clamp(48px, 8vw, 96px); }
+
+/* 2026/12/10：最終形v1正本仕様の写真見出し・キャプション */
+.photo-section__heading { margin: 0.3em 0 1.4em; font-family: var(--font-mincho); }
+.photo-section__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+  margin-top: 0.8em;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
 
 /* コンセプト（縦書きの明朝コピー） -------------------------------------- */
 .concept {

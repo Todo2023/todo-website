@@ -58,16 +58,29 @@ const years = (period) => {
         <a class="btn btn--primary" href={site.hero.primaryCta.href}>{site.hero.primaryCta.label}</a>
         <a class="btn btn--ghost" href={site.hero.secondaryCta.href}>{site.hero.secondaryCta.label}</a>
       </div>
+      {site.hero.notice && (
+        <p class="hero__notice"><b>ご注意：</b>{site.hero.notice}</p>
+      )}
     </div>
   </section>
 
-  {/* 2. 会議室の写真。public/images/ に置いたときだけ出ます */}
+  {/* 2. 写真。public/images/ に置いたときだけ出ます */}
   {hasPhoto(photos.hero) && (
-    <div class="photo-band">
+    <section class="section photo-section">
       <div class="wrap">
-        <Photo photo={photos.hero} eager={true} />
+        <span class="eyebrow">{site.photoBlock.label}</span>
+        <h2 class="photo-section__heading">{site.photoBlock.heading}</h2>
+        <div class="photo-band">
+          <Photo photo={photos.hero} eager={true} />
+        </div>
+        {(photos.hero.caption || photos.hero.credit) && (
+          <div class="photo-section__meta">
+            {photos.hero.caption && <span>{photos.hero.caption}</span>}
+            {photos.hero.credit && <span>{photos.hero.credit}</span>}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   )}
 
   {/* 3. コンセプト（縦書き・明朝。スマホでは横書き） */}

@@ -28,6 +28,9 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="wrap site-footer__legal">
+    {site.footerNotice && (
+      <p class="site-footer__notice"><b>ご注意：</b>{site.footerNotice}</p>
+    )}
     <p>
       <a href="/privacy/">プライバシーポリシー</a>
       <br />
