@@ -4,7 +4,7 @@
   "description": "合同会社To do コーポレートサイト",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-text.mjs && node scripts/check-style.mjs && astro build",
+    "build": "node scripts/check-text.mjs && node scripts/check-style.mjs && node scripts/restore-images.mjs && astro build",
     "preview": "astro preview",
     "check": "node scripts/check-text.mjs && node scripts/check-style.mjs"
   },

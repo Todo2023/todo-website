@@ -27,7 +27,6 @@ const fmt = (d) =>
 
 const rep = site.representative;
 const photos = site.photos;
-const stepPhotos = [photos.step1, photos.step2, photos.step3];
 
 // 写真がないときは、枠だけでなく余白ごと出さない
 const hasPhoto = (ph) => Boolean(ph?.file) && existsSync(join('public', 'images', ph.file));
@@ -83,30 +82,16 @@ const years = (period) => {
     </section>
   )}
 
-  {/* 3. コンセプト（縦書き・明朝。スマホでは横書き） */}
-  <section class="section concept">
+  {/* 3. お悩み＋進め方（統合。最終形v1の7ブロック構成） */}
+  <section class="section problem" id="worry">
     <div class="wrap">
-      <div class="concept__text">
-        <span class="eyebrow">{site.concept.label}</span>
-        <h2>{site.concept.title}</h2>
-        {site.concept.body.map((para) => <p>{para}</p>)}
-      </div>
-      <p class="concept__copy">
-        {splitCopy(site.concept.copy).map((line, i) => (
-          <>
-            {i > 0 && <br />}
-            {line.map((part) => (part.accent ? <em>{part.text}</em> : part.text))}
-          </>
-        ))}
+      <span class="eyebrow">What we do</span>
+      <h2>問題を抽出し、課題を設定する。</h2>
+      <p class="lede">
+        合同会社To doは、事業会社で意思決定を担ってきた代表が、
+        経営の判断に伴走するアドバイザリーです。{site.servicesIntro}
       </p>
-    </div>
-  </section>
 
-  {/* 4. こんなお悩みはありませんか */}
-  <section class="section worry" id="worry">
-    <div class="wrap">
-      <span class="eyebrow">{site.worries.label}</span>
-      <h2>{site.worries.title}</h2>
       <ul class="worry-list">
         {site.worries.items.map((item) => (
           <li class="worry-item">
@@ -121,26 +106,13 @@ const years = (period) => {
           </li>
         ))}
       </ul>
-    </div>
-  </section>
 
-  {/* 5. What we do（3つの段階。各段階の上に写真の枠） */}
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">What we do</span>
-      <h2>問題を抽出し、課題を設定する。</h2>
-      <p class="lede">
-        合同会社To doは、事業会社で意思決定を担ってきた代表が、
-        経営の判断に伴走するアドバイザリーです。{site.servicesIntro}
-      </p>
-
-      <div class="steps--photo">
+      <div class="steps">
         {site.services.map((s, i) => (
           <div class="step">
-            <Photo photo={stepPhotos[i]} />
-            <span class="step__num">STEP {i + 1}</span>
+            <span class="step__num">{i + 1}</span>
             <h3 class="step__title">{s.title}</h3>
-            <p class="step__body">{s.body}</p>
+            <p class="step__body">{s.summary}</p>
           </div>
         ))}
       </div>
@@ -151,28 +123,28 @@ const years = (period) => {
     </div>
   </section>
 
-  {/* 6. 提供しているサービス（カード5枚＋案内カード1枚） */}
+  {/* 4. 提供しているサービス（トップでは要約のみ。詳細は /services/ へ誘導） */}
   <section class="section section--tint">
     <div class="wrap">
       <span class="eyebrow">Services</span>
       <h2>提供しているサービス</h2>
-      <div class="grid grid--3" style="margin-top:3em">
+      <ul class="service-summary">
         {site.serviceList.map((sv) => (
-          <article class="card">
+          <li>
             <h3>{sv.title}</h3>
             <p>{sv.body}</p>
-            <p style="margin-top:1.2em"><a href={sv.href}>{sv.linkLabel} →</a></p>
-          </article>
+            <a href={sv.href}>{sv.linkLabel} →</a>
+          </li>
         ))}
-        <article class="card card--note">
-          <h3>{site.serviceListCard.title}</h3>
-          <p>{site.serviceListCard.body}</p>
-        </article>
+      </ul>
+      <p class="service-note">{site.serviceListNote}</p>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="/services/">サービスの詳細を見る</a>
       </div>
     </div>
   </section>
 
-  {/* 7. 代表（顔写真は載せず、経歴の一覧を信頼の材料にする） */}
+  {/* 5. 代表（顔写真は載せず、経歴の一覧を信頼の材料にする） */}
   <section class="section section--dark">
     <div class="wrap split split--rep">
       <div>
@@ -195,9 +167,14 @@ const years = (period) => {
         ))}
       </ul>
     </div>
+    <div class="wrap">
+      <p class="rep-origin">
+        <b>社名の由来：</b>「To do」は、次々と出てくる問題の中から「今取り組むべき課題」を選び、決めたあとの実務まで引き受ける姿勢から名づけました。
+      </p>
+    </div>
   </section>
 
-  {/* 8. コラムとお知らせ（左右に並べる。スマホでは縦） */}
+  {/* 6. コラムとお知らせ（左右に並べる。スマホでは縦） */}
   {(columns.length > 0 || news.length > 0) && (
     <section class="section reads">
       <div class="wrap">
@@ -239,6 +216,6 @@ const years = (period) => {
     </section>
   )}
 
-  {/* 9. 無料相談 */}
+  {/* 7. 無料相談 */}
   <Consultation variant="dark" />
 </Base>

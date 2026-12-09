@@ -145,9 +145,10 @@ export const site = {
   // ---------------------------------------------------------------------
   photos: {
     // 2026/12/10：最終形v1の正本（トド／Muse側）仕様により、会議室写真(top-meeting-room.jpg)は
-    // ゼロベースで廃止。ぱくたそ（フリー素材）の対話写真に差し替える方針だが、
-    // 実ファイル未取得のため file は未アップロードの名前にしてある
-    // （public/images/pakutaso-dialogue.jpg を置くと自動的に表示される）。
+    // ゼロベースで廃止し、ぱくたそ（フリー素材）の対話写真に差し替え済み。
+    // 実ファイルはバイナリのままではリポジトリに入れられないため、
+    // scripts/assets/pakutaso-dialogue.jpg.b64（base64テキスト）として保存し、
+    // ビルド時に scripts/restore-images.mjs が public/images/ へ自動復元します。
     // 出典ページ：https://www.pakutaso.com/20210443112post-34448.html
     hero: {
       file: 'pakutaso-dialogue.jpg',
