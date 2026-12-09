@@ -1,0 +1,59 @@
+---
+/*
+ * 「スポットコンサル（単発相談・60分・有料）」の案内ブロック。
+ * サービスページ（アドバイザリー節のすぐ下）にのみ出します。
+ * 既存の「30分の無料相談」（Consultation.astro）とは別枠の、独立した導線です。
+ * 文章は src/data/site.mjs の spotConsulting で変えられます。
+ *
+ * 主CTAクリックは GA4 に spot_consulting_cta_click イベントとして送ります
+ * （お問い合わせフォーム自体はGoogleフォームのため、送信完了そのものは
+ *  このイベントでは計測できません。計測の制約は別途ナレッジ参照）。
+ */
+import { site } from '../data/site.mjs';
+import Photo from './Photo.astro';
+
+const c = site.spotConsulting;
+const rep = site.representative;
+---
+
+<section class="section" id="spot-consulting">
+  <div class="wrap split split--rep">
+    <div>
+      <span class="eyebrow">{c.label}</span>
+      <h2>{c.title}</h2>
+      <p class="lede">{c.lead}</p>
+
+      <dl class="facts">
+        {c.facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="consult-note">{c.note}</p>
+
+      <div class="btn-row">
+        <a
+          class="btn btn--primary"
+          href="/contact/"
+          onclick="window.gtag && gtag('event', 'spot_consulting_cta_click', { event_category: 'spot_consulting', event_label: 'services_page' });"
+        >
+          {c.ctaLabel}
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <Photo photo={site.photos.tatsumi} />
+      <p class="profile-name" style="margin-top:1em">
+        <strong>{rep.name}</strong>
+        <span>{rep.role}</span>
+      </p>
+      <p class="consult-note">
+        <a href="/team/">経歴を見る →</a>
+      </p>
+    </div>
+  </div>
+</section>
