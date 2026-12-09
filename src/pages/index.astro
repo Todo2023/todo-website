@@ -7,7 +7,7 @@ import Photo from '../components/Photo.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// 「｜」で改行、「★」で囲んだ部分を紫にするための分解。
+// 「｜」で改行、「★」で囲んだ部分を金茶にするための分解。
 // 行ごとに [{ text, accent }] の形にして、下のテンプレートで組み立てます。
 const splitCopy = (text) =>
   text.split('｜').map((line) =>
@@ -37,10 +37,14 @@ const years = (period) => {
   if (ys.length === 0) return '';
   return period.includes('現在') ? `${ys[0]} –` : `${ys[0]} – ${ys[1] ?? ''}`;
 };
+
+// サービスは、先頭の1件を主サービス（濃紺の帯カード）、残りを下段のグリッドに出す
+const mainService = site.serviceList[0];
+const subServices = site.serviceList.slice(1);
 ---
 
 <Base>
-  {/* 1. ヒーロー（混合色・写真は重ねない） */}
+  {/* 1. ヒーロー（濃紺の帯。写真は重ねない） */}
   <section class="hero">
     <div class="wrap">
       <p class="hero__leadin">{site.hero.leadIn}</p>
@@ -63,27 +67,29 @@ const years = (period) => {
     </div>
   </section>
 
-  {/* 2. 写真。public/images/ に置いたときだけ出ます */}
+  {/* 2. 写真（白地にボードを置き、左に写真・右に説明文。public/images/ に置いたときだけ出ます） */}
   {hasPhoto(photos.hero) && (
-    <section class="section photo-section">
+    <section class="photo-sec">
       <div class="wrap">
-        <span class="eyebrow">{site.photoBlock.label}</span>
-        <h2 class="photo-section__heading">{site.photoBlock.heading}</h2>
-        <div class="photo-band">
-          <Photo photo={photos.hero} eager={true} />
-        </div>
-        {(photos.hero.caption || photos.hero.credit) && (
-          <div class="photo-section__meta">
-            {photos.hero.caption && <span>{photos.hero.caption}</span>}
-            {photos.hero.credit && <span>{photos.hero.credit}</span>}
+        <div class="photo-board">
+          <div class="photo-board__status">
+            <span class="photo-board__label">{site.photoBlock.label}</span>
           </div>
-        )}
+          <div class="photo-board__grid">
+            <Photo photo={photos.hero} eager={true} />
+            <div class="photo-board__text">
+              <h2>{site.photoBlock.heading}</h2>
+              <p>{photos.hero.caption}</p>
+            </div>
+          </div>
+        </div>
+        {photos.hero.credit && <p class="photo-board__caption">{photos.hero.credit}</p>}
       </div>
     </section>
   )}
 
   {/* 3. お悩み＋進め方（統合。最終形v1の7ブロック構成） */}
-  <section class="section problem" id="worry">
+  <section class="section section--tint problem" id="worry">
     <div class="wrap">
       <span class="eyebrow">What we do</span>
       <h2>問題を抽出し、課題を設定する。</h2>
@@ -92,70 +98,89 @@ const years = (period) => {
         経営の判断に伴走するアドバイザリーです。{site.servicesIntro}
       </p>
 
-      <ul class="worry-list">
-        {site.worries.items.map((item) => (
-          <li class="worry-item">
-            <span class="worry-item__q">{item.q}</span>
-            <span class="worry-item__arrow" aria-hidden="true">→</span>
-            <span class="worry-item__a">
-              <a href={item.href}>
-                <small>{item.service}</small>
-                {item.a}
-              </a>
-            </span>
+      <ul class="wlist">
+        {site.worries.items.map((item, i) => (
+          <li class={i === 0 ? 'wcard wcard--focus' : 'wcard'}>
+            <span class="wcard__badge" aria-hidden="true">Q</span>
+            <div class="wcard__main">
+              <p class="wcard__q">{item.q}</p>
+              <p class="wcard__a">{item.a}</p>
+            </div>
+            <a class="wcard__chip" href={item.href}>{item.service}</a>
           </li>
         ))}
       </ul>
 
-      <div class="steps">
+      <h3 class="steps-title">アドバイザリーの3つの段階</h3>
+      <div class="psteps">
         {site.services.map((s, i) => (
-          <div class="step">
-            <span class="step__num">{i + 1}</span>
-            <h3 class="step__title">{s.title}</h3>
-            <p class="step__body">{s.summary}</p>
+          <div class="pstep">
+            <span class="pstep__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
           </div>
         ))}
-      </div>
-
-      <div class="btn-row">
-        <a class="btn btn--ghost" href="/services/">サービスの詳細</a>
       </div>
     </div>
   </section>
 
-  {/* 4. 提供しているサービス（トップでは要約のみ。詳細は /services/ へ誘導） */}
+  {/* 4. 提供しているサービス（主サービスは濃紺の帯カード、その他は下段グリッドと破線枠） */}
   <section class="section section--tint">
     <div class="wrap">
       <span class="eyebrow">Services</span>
       <h2>提供しているサービス</h2>
-      <ul class="service-summary">
-        {site.serviceList.map((sv) => (
-          <li>
+
+      <div class="svc-main">
+        <h3>{mainService.title}</h3>
+        <p>{mainService.body}</p>
+        <ul class="svc-main__points">
+          {site.services.map((s) => <li>{s.title}</li>)}
+        </ul>
+        <a class="svc-main__link" href={mainService.href}>{mainService.linkLabel} →</a>
+      </div>
+
+      <div class="svc-grid">
+        {subServices.map((sv) => (
+          <article class="svc-card">
             <h3>{sv.title}</h3>
             <p>{sv.body}</p>
             <a href={sv.href}>{sv.linkLabel} →</a>
-          </li>
+          </article>
         ))}
-      </ul>
-      <p class="service-note">{site.serviceListNote}</p>
-      <div class="btn-row">
-        <a class="btn btn--ghost" href="/services/">サービスの詳細を見る</a>
       </div>
+
+      <div class="svc-others">
+        <h3>{site.operations.title}</h3>
+        <ul>
+          {site.operations.items.map((it) => (
+            <li>
+              <b>{it.title}</b>
+              <span>{it.body}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="service-note">{site.serviceListNote}</p>
     </div>
   </section>
 
   {/* 5. 代表（顔写真は載せず、経歴の一覧を信頼の材料にする） */}
-  <section class="section section--dark">
-    <div class="wrap split split--rep">
-      <div>
-        <span class="eyebrow eyebrow--on-dark">Representative</span>
-        <p class="rep-name">{rep.name}<small>{rep.role}</small></p>
-        <p class="lede">{rep.lead}</p>
-        <div class="btn-row">
-          <a class="btn btn--ghost" href="/team/">代表の経歴を見る</a>
+  <section class="section rep-sec">
+    <div class="wrap">
+      <span class="eyebrow">Representative</span>
+      <h2>代表の経歴</h2>
+
+      <div class="rep-head">
+        <div class="rep-namebox">
+          <span class="rep-namebox__role">{rep.role}</span>
+          <p class="rep-namebox__name">{rep.name}</p>
+          <span class="rep-namebox__en">{rep.nameEn}</span>
         </div>
+        <p class="rep-intro">{rep.lead}</p>
       </div>
-      <ul class="career">
+
+      <ul class="rep-timeline">
         {rep.career.map((job) => (
           <li>
             <time>{years(job.period)}</time>
@@ -166,8 +191,12 @@ const years = (period) => {
           </li>
         ))}
       </ul>
-    </div>
-    <div class="wrap">
+
+      <p class="rep-chips-label">{site.expertise.title}</p>
+      <ul class="tags rep-tags">
+        {site.expertise.areas.map((a) => <li>{a.title}</li>)}
+      </ul>
+
       <p class="rep-origin">
         <b>社名の由来：</b>「To do」は、次々と出てくる問題の中から「今取り組むべき課題」を選び、決めたあとの実務まで引き受ける姿勢から名づけました。
       </p>
@@ -176,7 +205,7 @@ const years = (period) => {
 
   {/* 6. コラムとお知らせ（左右に並べる。スマホでは縦） */}
   {(columns.length > 0 || news.length > 0) && (
-    <section class="section reads">
+    <section class="section section--tint reads">
       <div class="wrap">
         {columns.length > 0 && (
           <div>
@@ -192,7 +221,6 @@ const years = (period) => {
                 </li>
               ))}
             </ul>
-            <div class="btn-row"><a class="btn btn--ghost" href="/column/">コラム一覧</a></div>
           </div>
         )}
         {news.length > 0 && (
@@ -209,7 +237,6 @@ const years = (period) => {
                 </li>
               ))}
             </ul>
-            <div class="btn-row"><a class="btn btn--ghost" href="/news/">お知らせ一覧</a></div>
           </div>
         )}
       </div>

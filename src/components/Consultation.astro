@@ -4,20 +4,18 @@
  * トップページ・サービスページ・お問い合わせページで使い回しています。
  * 文章は src/data/site.mjs の consultation で変えられます。
  *
- * variant="dark" を渡すと混合色の背景になります（2026年10月以前は濃紺でした）。
- * どちらも明るい色調です。ボタンはどちらも紫で統一しています。
+ * variant="dark" を渡すと濃紺の帯になります（最終形v1のCTA仕様。
+ * 寸法は global.css の .consult スコープで正本値に統一しています）。
  */
 import { site } from '../data/site.mjs';
-import Photo from './Photo.astro';
 
 const { variant = 'light', showCta = true } = Astro.props;
 const c = site.consultation;
 const isDark = variant === 'dark';
 ---
 
-<section class={isDark ? 'section section--dark' : 'section section--tint'}>
-  <div class="wrap split">
-    <div>
+<section class={isDark ? 'section section--dark consult' : 'section section--tint consult'}>
+  <div class="wrap">
     <span class={isDark ? 'eyebrow eyebrow--on-dark' : 'eyebrow'}>{c.label}</span>
     <h2>{c.title}</h2>
     <p class="lede">{c.lead}</p>
@@ -31,23 +29,18 @@ const isDark = variant === 'dark';
       ))}
     </dl>
 
-    <p class="subhead">当日の流れ</p>
     <ol class="flow">
       {c.flow.map((step) => <li>{step}</li>)}
     </ol>
 
-    <p class="consult-note">{c.note}</p>
-
     {showCta && (
-      <div class="btn-row">
+      <div class="consult__cta">
         <a class="btn btn--primary" href="/contact/">
           {c.ctaLabel}
         </a>
       </div>
     )}
-    </div>
 
-    {/* 写真は public/images/consult-desk.jpg を置いたときだけ出ます */}
-    <Photo photo={site.photos.consult} />
+    <p class="consult-note">{c.note}</p>
   </div>
 </section>

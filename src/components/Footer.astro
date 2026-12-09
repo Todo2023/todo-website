@@ -26,6 +26,12 @@ const year = new Date().getFullYear();
         {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </div>
+    <div>
+      <h2>サービス</h2>
+      <ul>
+        {site.serviceList.map((sv) => <li><a href={sv.href}>{sv.title}</a></li>)}
+      </ul>
+    </div>
   </div>
   <div class="wrap site-footer__legal">
     {site.footerNotice && (

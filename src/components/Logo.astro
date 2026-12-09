@@ -22,13 +22,12 @@ const CHECK = 'M18 50 L44 78 L96 20';
 >
   <g stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
     <!--
-      ヘッダーなど濃紺の背景の上に置くロゴのため、白地を前提にした
-      mix-blend-mode: multiply（重なりが濃く沈む効果）は使わず、
-      金茶と白の2本を単純に重ねています（2026/12/7、最終形v1への統一）。
+      ヘッダーが白背景になったため（最終形v1の正本仕様）、
+      金茶と濃紺の2本を単純に重ねています（2026/12/10）。
     -->
     <!-- 金茶のチェック（左にずらす） -->
     <path d={CHECK} stroke="#A67C3D" transform="translate(-15 0)" />
-    <!-- 白いチェック -->
-    <path d={CHECK} stroke="#ffffff" />
+    <!-- 濃紺のチェック -->
+    <path d={CHECK} stroke="#0E2A47" />
   </g>
 </svg>

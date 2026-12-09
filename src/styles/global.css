@@ -40,8 +40,9 @@
      入力欄・ボタン・スクロールバーなど、ブラウザ標準の部品にも効きます。 */
   color-scheme: light;
 
-  --maxw: 1120px;
-  --gut: clamp(20px, 5vw, 40px);
+  /* 最終形v1正本：コンテンツ幅1080px、左右padding 24px（実効1032px） */
+  --maxw: 1080px;
+  --gut: 24px;
 
   --font: 'Noto Sans JP', system-ui, -apple-system, 'Hiragino Kaku Gothic ProN',
     'Hiragino Sans', Meiryo, sans-serif;
@@ -77,26 +78,37 @@ a:hover { color: var(--accent-hover); }
 h1, h2, h3, h4 {
   font-family: var(--font-mincho);
   margin: 0 0 0.7em;
-  line-height: 1.4;
+  line-height: 1.45;
   font-weight: 700;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
 h1 { font-size: clamp(1.9rem, 5.2vw, 3.1rem); line-height: 1.32; }
-h2 { font-size: clamp(1.45rem, 3.4vw, 2.15rem); }
+/* セクション見出しの正本値（最終形v1）：Zen Old Mincho、clamp(25px,3.6vw,36px)、
+   line-height 1.45、margin 0 0 14px、色は深濃紺 */
+h2 { font-size: clamp(25px, 3.6vw, 36px); margin: 0 0 14px; color: var(--brand-deep); }
 h3 { font-size: 1.08rem; }
 p { margin: 0 0 1.3em; }
 p:last-child { margin-bottom: 0; }
 
-/* 上に置く小さな英字ラベル */
+/* 上に置く小さな英字ラベル（正本値：11.5px・金茶・左に28×2pxの線・margin-bottom 14px） */
 .eyebrow {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 1.4em;
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
 }
 .eyebrow--on-dark { color: var(--accent); }
 
@@ -109,7 +121,9 @@ p:last-child { margin-bottom: 0; }
 }
 .wrap--narrow { max-width: 780px; }
 
-.section { padding: clamp(72px, 11vw, 140px) 0; }
+/* セクション上下paddingの正本値：72px（モバイル48px） */
+.section { padding: 72px 0; }
+@media (max-width: 760px) { .section { padding: 48px 0; } }
 .section--tint { background: var(--surface-2); }
 /* 濃紺の帯。2026年10月に明るい混合色へ変更していましたが、
    最終形v1への統一（2026/12/7）で濃紺に戻しました（クラス名は据え置き）。 */
@@ -119,10 +133,11 @@ p:last-child { margin-bottom: 0; }
 }
 .section--dark h2, .section--dark h3 { color: var(--ink-on-dark); }
 
+/* リード文の正本値：15.5px、max-width 760px */
 .lede {
-  font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+  font-size: 15.5px;
   color: var(--ink-muted);
-  max-width: 34em;
+  max-width: 760px;
 }
 .section--dark .lede { color: var(--ink-muted-on-dark); }
 
@@ -130,11 +145,14 @@ p:last-child { margin-bottom: 0; }
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6em;
-  padding: 15px 28px;
+  /* ボタンの正本値：16px、padding 16px 32px、min-height 58px */
+  padding: 16px 32px;
+  min-height: 58px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 16px;
   text-decoration: none;
   border: 1.5px solid transparent;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -160,13 +178,14 @@ p:last-child { margin-bottom: 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2.4em; }
 
 /* ヘッダー ----------------------------------------------------------- */
+/* ヘッダーの正本値：白背景（rgba(255,255,255,.97)）sticky、下border 1px */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(10, 31, 54, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line);
 }
 .site-header__inner {
   display: flex;
@@ -180,23 +199,27 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--ink-on-dark);
+  color: var(--ink);
   line-height: 1.15;
 }
 .site-logo__text { display: flex; flex-direction: column; }
 .logo-mark { flex: 0 0 auto; }
+/* ロゴの正本値：明朝19px */
 .site-logo__mark {
-  font-size: 1.5rem;
-  font-weight: 300;
+  font-family: var(--font-mincho);
+  font-size: 19px;
+  font-weight: 700;
   letter-spacing: 0.22em;
-  color: var(--ink-on-dark);
+  color: var(--brand-deep);
 }
 .site-logo__sub {
   font-size: 0.62rem;
   letter-spacing: 0.2em;
-  color: var(--ink-muted-on-dark);
+  color: var(--ink-muted);
   margin-top: 2px;
 }
+/* ナビは右寄せ（正本値：13.5px） */
+.site-nav { margin-left: auto; }
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -208,31 +231,31 @@ p:last-child { margin-bottom: 0; }
 .site-nav a {
   display: inline-block;
   text-decoration: none;
-  color: var(--ink-muted-on-dark);
-  font-size: 0.88rem;
+  color: var(--ink-body);
+  font-size: 13.5px;
   font-weight: 600;
   padding: 6px 0;
   border-bottom: 1px solid transparent;
 }
 .site-nav a:hover, .site-nav a[aria-current='page'] {
-  color: var(--ink-on-dark);
+  color: var(--brand-deep);
   border-bottom-color: var(--accent);
 }
-/* ヘッダー右端の相談ボタン */
+/* ヘッダー右端の相談ボタン（正本値：濃紺ボタン） */
 .site-header__cta {
   flex: 0 0 auto;
   display: inline-block;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--ink);
-  background: var(--accent);
-  border: 1px solid var(--accent);
+  color: #ffffff;
+  background: var(--brand);
+  border: 1px solid var(--brand);
   border-radius: 999px;
   padding: 9px 20px;
   white-space: nowrap;
 }
-.site-header__cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--ink); }
+.site-header__cta:hover { background: var(--brand-deep); border-color: var(--brand-deep); color: #ffffff; }
 .site-header__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 760px) {
@@ -299,39 +322,54 @@ p:last-child { margin-bottom: 0; }
 
 /* ヒーロー ----------------------------------------------------------- */
 /* 最終形v1への統一（2026/12/7）：濃紺の帯に白文字。写真は下の別枠に置きます。 */
+/* ヒーローの正本値：濃紺 #0E2A47 の帯、padding 76px 0 64px */
 .hero {
   position: relative;
   color: var(--ink-on-dark);
-  padding: clamp(72px, 11vw, 136px) 0 clamp(48px, 7vw, 88px);
+  padding: 76px 0 64px;
   overflow: hidden;
   background: var(--brand);
 }
 .hero > .wrap { position: relative; }
+/* leadIn はアイキャッチとして小さく */
 .hero__leadin {
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-size: 13px;
+  font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
-  margin-bottom: 0.9em;
+  letter-spacing: 0.1em;
+  margin: 0 0 14px;
 }
+/* h1の正本値：明朝900、clamp(29px,5vw,50px)、line-height 1.5、margin 0 0 22px。
+   改行は見出し文の「｜」で3行に固定し、「強み」だけが金色になります */
 .hero h1 {
   color: var(--ink-on-dark);
-  font-size: clamp(2.4rem, 7.2vw, 5.6rem);
-  line-height: 1.22;
+  font-size: clamp(29px, 5vw, 50px);
+  line-height: 1.5;
+  font-weight: 900;
   letter-spacing: 0.02em;
-  margin-bottom: 0;
+  margin: 0 0 22px;
+  text-wrap: initial;
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
+/* hero-leadの正本値：clamp(15px,2vw,17px)、line-height 2、max-width 720px、margin 0 0 30px */
 .hero__lead {
   color: var(--ink-muted-on-dark);
-  max-width: 34em;
-  font-size: clamp(1rem, 1.6vw, 1.12rem);
-  margin: 1.6em 0 0;
+  max-width: 720px;
+  font-size: clamp(15px, 2vw, 17px);
+  line-height: 2;
+  margin: 0 0 30px;
 }
+.hero .btn-row { margin-top: 0; }
+/* 協業お断り文（disclaimer）の正本値：margin-top 30px、max-width 780px、
+   padding 14px 16px、13px、枠つき */
 .hero__notice {
   color: var(--ink-muted-on-dark);
-  font-size: 0.86rem;
-  max-width: 34em;
-  margin: 1.4em 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 780px;
+  margin: 30px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-on-dark);
 }
 .hero__notice b { color: var(--ink-on-dark); }
 
@@ -488,12 +526,14 @@ p:last-child { margin-bottom: 0; }
 .form-embed > p { margin-top: 14px; font-size: 0.88rem; color: var(--ink-muted); }
 
 /* フッター ----------------------------------------------------------- */
-/* 最終形v1への統一（2026/12/7）：見本どおり、より濃い濃紺の帯に。 */
+/* 最終形v1への統一（2026/12/7）：見本どおり、より濃い濃紺の帯に。
+   寸法の正本値（2026/12/10）：深濃紺 #0A1F36、padding 52px 0 34px、本文13.5px */
 .site-footer {
   background: var(--brand-deep);
   color: var(--ink-muted-on-dark);
   border-top: 1px solid var(--line-on-dark);
-  padding: clamp(56px, 8vw, 88px) 0 32px;
+  padding: 52px 0 34px;
+  font-size: 13.5px;
 }
 .site-footer a { color: var(--ink-on-dark); overflow-wrap: anywhere; }
 .site-footer a:hover { color: var(--accent); }
@@ -505,15 +545,17 @@ p:last-child { margin-bottom: 0; }
   font-weight: 600;
   margin-bottom: 1.6em;
 }
-.site-footer__cols { display: grid; gap: 44px; }
-@media (min-width: 760px) { .site-footer__cols { grid-template-columns: 1.5fr 1fr; } }
+/* フッターのグリッド正本値：1.3fr/1fr/1fr、gap 32px */
+.site-footer__cols { display: grid; gap: 32px; }
+@media (min-width: 760px) { .site-footer__cols { grid-template-columns: 1.3fr 1fr 1fr; } }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin-bottom: 10px; }
+/* copyright帯の正本値：margin-top 22px、padding-top 18px、上border、11.5px */
 .site-footer__legal {
-  margin-top: 56px;
-  padding-top: 20px;
+  margin-top: 22px;
+  padding-top: 18px;
   border-top: 1px solid var(--line-on-dark);
-  font-size: 0.78rem;
+  font-size: 11.5px;
   letter-spacing: 0.04em;
 }
 
@@ -798,16 +840,60 @@ p:last-child { margin-bottom: 0; }
 /* ヒーローの下に単独で置くときの余白 */
 .photo-band { padding: 0 0 clamp(48px, 8vw, 96px); }
 
-/* 2026/12/10：最終形v1正本仕様の写真見出し・キャプション */
-.photo-section__heading { margin: 0.3em 0 1.4em; font-family: var(--font-mincho); }
-.photo-section__meta {
+/* 写真ボード（最終形v1の正本値で再構成、2026/12/10） ----------------------
+   白背景、padding 52px 0 8px。コンテンツ幅内にボード（border 1px、
+   背景 #F6F7F9、padding 30px 32px）を置き、上部にステータス行、
+   中段は grid 5fr:7fr・gap 30px、写真は左列で aspect-ratio 3/2。
+   写真を全幅にはしません。 */
+.photo-sec { background: var(--surface); padding: 52px 0 8px; }
+.photo-board {
+  border: 1px solid var(--line);
+  background: #F6F7F9;
+  padding: 30px 32px;
+}
+.photo-board__status {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 1em;
-  flex-wrap: wrap;
-  margin-top: 0.8em;
-  font-size: 0.82rem;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+.photo-board__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.photo-board__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 30px;
+  align-items: center;
+}
+.photo-board__grid > * { min-width: 0; }
+.photo-board__text h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.photo-board__text p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-body);
+  margin: 0;
+}
+/* ボード下のキャプション行：11.5px */
+.photo-board__caption {
+  margin: 14px 0 0;
+  font-size: 11.5px;
   color: var(--ink-muted);
+}
+@media (max-width: 760px) {
+  .photo-board { padding: 22px 20px; }
+  .photo-board__grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
 /* コンセプト（縦書きの明朝コピー） -------------------------------------- */
@@ -939,7 +1025,8 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 520px) { .career li { grid-template-columns: 1fr; gap: 0; } }
 
 /* トップページ：コラムとお知らせを左右に並べる --------------------------- */
-.reads .wrap { display: grid; gap: 48px; }
+/* 正本値：2列grid、列gap 44px、margin-top 10px */
+.reads .wrap { display: grid; gap: 44px; margin-top: 10px; }
 .reads .wrap > * { min-width: 0; }
 @media (min-width: 900px) { .reads .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -954,34 +1041,255 @@ p:last-child { margin-bottom: 0; }
 
 /* ===================================================================== */
 /*  最終形v1の7ブロック構成（2026/12/10）で追加した部品                      */
+/*  寸法は正本（最終形v1画面案）の実測値に統一しています                        */
 /* ===================================================================== */
 
-/* お悩み＋進め方の統合セクション（白地では悩みカードに罫線を付ける） */
-.problem .worry-item { border: 1px solid var(--line); }
-.problem .steps { margin-top: 3.5em; }
-
-/* サービスの要約リスト（トップでは要点のみ。詳細は /services/ へ） */
-.service-summary { list-style: none; margin: 2.4em 0 0; padding: 0; border-top: 1px solid var(--line); }
-.service-summary li {
+/* --- お悩み：1列のカードリスト ------------------------------------------
+   白地、border 1px、padding 20px 22px、flex gap 16px、Qバッジ34×34px、
+   本文16px/700/line-height 1.65、補足13px、サービス誘導はチップ状リンク */
+.wlist { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.wcard {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+}
+.wcard__badge {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
   display: grid;
-  gap: 4px 40px;
-  padding: 22px 2px;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
+  place-items: center;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
 }
-.service-summary li > * { min-width: 0; }
-@media (min-width: 860px) { .service-summary li { grid-template-columns: 15em 1fr auto; } }
-.service-summary h3 { margin: 0; color: var(--brand); }
-.service-summary p { margin: 0; color: var(--ink-muted); }
-.service-summary a { white-space: nowrap; font-weight: 700; text-decoration: none; }
-.service-note { margin-top: 1.8em; color: var(--ink-muted); max-width: 44em; }
+.wcard__main { flex: 1 1 auto; min-width: 0; }
+.wcard__q { font-size: 16px; font-weight: 700; line-height: 1.65; color: var(--ink); margin: 0; }
+.wcard__a { font-size: 13px; line-height: 1.7; color: var(--ink-muted); margin: 6px 0 0; }
+.wcard__chip {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wcard__chip:hover { color: var(--accent); border-color: var(--accent); }
+/* 重点カード：border 2px濃紺＋左border 6px金茶 */
+.wcard--focus { border: 2px solid var(--brand); border-left: 6px solid var(--accent); }
+@media (max-width: 640px) {
+  .wcard { flex-wrap: wrap; }
+  .wcard__chip { align-self: flex-start; margin-left: 50px; }
+}
 
-/* 代表セクション末尾に取り込んだ社名の由来（1行） */
-.rep-origin {
-  margin-top: 3em;
-  padding-top: 1.6em;
-  border-top: 1px solid var(--line-on-dark);
-  color: var(--ink-muted-on-dark);
-  font-size: 0.92rem;
+/* --- 進め方：3列gridのステップカード --------------------------------------
+   steps-title は明朝 clamp(19px,2.6vw,23px)、margin 38px 0 0。
+   steps は gap 16px・margin-top 22px、カードは白地・border 1px＋
+   上border 4px濃紺・padding 26px 24px、番号13px金茶、h3明朝22px、
+   本文14px/line-height 1.85 */
+.steps-title {
+  font-family: var(--font-mincho);
+  font-size: clamp(19px, 2.6vw, 23px);
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin: 38px 0 0;
 }
-.rep-origin b { color: var(--ink-on-dark); }
+.psteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.psteps > * { min-width: 0; }
+.pstep {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  padding: 26px 24px;
+}
+.pstep__num { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); }
+.pstep h3 { font-size: 22px; margin: 10px 0; color: var(--brand-deep); }
+.pstep p { font-size: 14px; line-height: 1.85; color: var(--ink-muted); margin: 0; }
+@media (max-width: 860px) { .psteps { grid-template-columns: 1fr; } }
+
+/* --- サービス：主サービスは濃紺帯カード ----------------------------------
+   コンテンツ全幅、padding 34px 34px 30px、margin-top 30px、
+   h3明朝 clamp(23px,3.2vw,30px)、本文15px/max-width 780px、
+   pointsは3列grid・gap 12px・白30%枠・padding 13px 15px・13.5px */
+.svc-main {
+  background: var(--brand);
+  color: var(--ink-on-dark);
+  padding: 34px 34px 30px;
+  margin-top: 30px;
+}
+.svc-main h3 { font-size: clamp(23px, 3.2vw, 30px); color: #ffffff; margin: 0 0 12px; }
+.svc-main > p { font-size: 15px; line-height: 1.9; color: var(--ink-muted-on-dark); max-width: 780px; margin: 0; }
+.svc-main__points {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.svc-main__points li {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 13px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.svc-main__link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+}
+.svc-main__link:hover { color: var(--accent); }
+/* 下段：2列grid・gap 16px・margin-top 16px、カード白地・padding 28px 26px、h3明朝22px */
+.svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+.svc-grid > * { min-width: 0; }
+.svc-card { background: var(--surface); border: 1px solid var(--line); padding: 28px 26px; }
+.svc-card h3 { font-size: 22px; margin: 0 0 10px; color: var(--brand-deep); }
+.svc-card p { font-size: 14.5px; line-height: 1.85; color: var(--ink-muted); margin: 0 0 14px; }
+.svc-card a { font-weight: 700; text-decoration: none; }
+/* その他サービス：破線枠ボックス、margin-top 16px、padding 22px 26px、内側2列リスト */
+.svc-others { margin-top: 16px; border: 1.5px dashed #B9C2CF; padding: 22px 26px; }
+.svc-others h3 { font-size: 17px; margin: 0 0 14px; color: var(--brand-deep); }
+.svc-others ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 28px;
+}
+.svc-others li b { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
+.svc-others li span { font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+.service-note { margin-top: 18px; font-size: 14px; color: var(--ink-muted); max-width: 760px; }
+@media (max-width: 860px) {
+  .svc-main__points { grid-template-columns: 1fr; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-others ul { grid-template-columns: 1fr; }
+}
+
+/* --- 代表経歴：白背景 -----------------------------------------------------
+   profile-head は grid（氏名ボックス＋紹介文）、gap 26px、margin 28px 0 8px。
+   氏名ボックスは濃紺地・padding 26px 28px・min-width 250px、氏名は明朝30px */
+.rep-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 26px;
+  margin: 28px 0 8px;
+  align-items: stretch;
+}
+.rep-head > * { min-width: 0; }
+.rep-namebox {
+  background: var(--brand);
+  color: #ffffff;
+  padding: 26px 28px;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.rep-namebox__role { font-size: 12px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.75); }
+.rep-namebox__name {
+  font-family: var(--font-mincho);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+.rep-namebox__en { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.rep-intro { font-size: 15.5px; line-height: 1.9; color: var(--ink-body); margin: 0; align-self: center; }
+/* 経歴タイムライン：margin 26px 0 0、上border 2px濃紺、
+   各行 130px＋1fr・gap 20px・padding 15px 4px・下border */
+.rep-timeline { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--brand); }
+.rep-timeline li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.rep-timeline li > * { min-width: 0; }
+.rep-timeline time {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rep-timeline b { font-size: 15.5px; color: var(--ink); }
+.rep-timeline span { display: block; font-size: 13.5px; color: var(--ink-muted); margin-top: 2px; }
+/* 専門チップ：margin-top 30px */
+.rep-chips-label { margin: 30px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--brand); }
+.rep-tags { margin-top: 12px; }
+/* 社名の由来は末尾の origin-note 1行：margin-top 26px、上border、padding-top 16px、13.5px */
+.rep-origin {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.rep-origin b { color: var(--ink); }
+@media (max-width: 760px) {
+  .rep-head { grid-template-columns: 1fr; }
+  .rep-namebox { min-width: 0; }
+  .rep-timeline li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* --- コラム／お知らせ（トップ） --------------------------------------------
+   各アイテムは flex・gap 16px・padding 15px 2px・下border・min-height 52px、
+   日付12.5px（改行なし）、タイトル14.5px/line-height 1.65。サムネイルなし */
+.reads .news-list a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 2px;
+  min-height: 52px;
+}
+.reads .news-list time { font-size: 12.5px; white-space: nowrap; }
+.reads .news-list a span { font-size: 14.5px; line-height: 1.65; }
+
+/* --- 無料相談CTA（Consultation.astro の .consult スコープ） -----------------
+   濃紺背景、padding 76px 0。h2 明朝 clamp(27px,4.4vw,42px)/line-height 1.5、
+   lead 15.5px・max-width 700px、facts 3列grid・gap 12px・max-width 700px、
+   各セル白30%枠・padding 14px 16px（dt 11px金色、dd 16px/700）、
+   flow max-width 700px・番号バッジ28×28px、ボタンは金茶・左寄せで1つ、
+   fineprint 13px・max-width 700px */
+.section.consult { padding: 76px 0; }
+@media (max-width: 760px) { .section.consult { padding: 56px 0; } }
+.consult h2 { font-size: clamp(27px, 4.4vw, 42px); line-height: 1.5; margin: 0 0 14px; }
+.consult .lede { font-size: 15.5px; max-width: 700px; margin: 0 0 26px; }
+.consult .facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 0 28px;
+  background: transparent;
+  border: none;
+}
+.consult .facts > div { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; }
+.section--dark.consult .facts > div { background: transparent; border-color: rgba(255, 255, 255, 0.3); }
+.consult .facts dt { font-size: 11px; letter-spacing: 0.14em; margin-bottom: 6px; }
+.consult .facts dd { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.section--dark.consult .facts dd { color: #ffffff; }
+.consult .flow { max-width: 700px; margin: 0 0 30px; }
+.consult .flow li { padding-left: 40px; margin-bottom: 10px; }
+.consult .flow li::before { width: 28px; height: 28px; font-size: 13px; }
+.consult__cta { margin: 0; }
+.consult .btn--primary { padding: 16px 34px; }
+.consult .consult-note { font-size: 13px; margin: 16px 0 0; max-width: 700px; }
+@media (max-width: 640px) { .consult .facts { grid-template-columns: 1fr; } }
