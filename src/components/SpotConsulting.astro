@@ -32,6 +32,16 @@ const rep = site.representative;
         ))}
       </dl>
 
+      {/* 価格は文言が長いため、他の2項目と同じ3列グリッドには入れず
+          独立した1列として表示する（狭い列幅での縦潰れを避けるため。文言は変更なし）。 */}
+      <dl class="facts" style="grid-template-columns:1fr; margin-top:1px">
+        <div>
+          <dt>{c.price.label}</dt>
+          <dd>{c.price.value}</dd>
+          <p class="consult-note" style="margin-top:0.6em">{c.price.sub}</p>
+        </div>
+      </dl>
+
       <p class="consult-note">{c.note}</p>
 
       <div class="btn-row">
