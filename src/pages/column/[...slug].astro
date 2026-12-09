@@ -9,14 +9,43 @@ import Consultation from '../../components/Consultation.astro';
 // 専用ページへの切り出しは行わず、すべてこのテンプレート1本で出す。
 export async function getStaticPaths() {
   const posts = await getCollection('column', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const bySlug = Object.fromEntries(posts.map((p) => [p.id, p]));
+
+  // 2026/12/9：公開中の主要3本（資金調達／決めたことが進まない／外部の右腕）の間だけ、
+  // 本文末尾に「関連コラム」として相互リンクを追加する。本文（markdown）自体は変更しない。
+  const relatedMap = {
+    '2026-12-07-funding-strength-placement': [
+      '2026-10-20-decisions-not-executed',
+      '2026-10-20-external-right-hand',
+    ],
+    '2026-10-20-decisions-not-executed': [
+      '2026-12-07-funding-strength-placement',
+      '2026-10-20-external-right-hand',
+    ],
+    '2026-10-20-external-right-hand': [
+      '2026-12-07-funding-strength-placement',
+      '2026-10-20-decisions-not-executed',
+    ],
+  };
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      related: (relatedMap[post.id] ?? []).map((id) => bySlug[id]).filter(Boolean),
+    },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 
 const d = post.data.date;
 const fmt = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+// 関連コラムの日付表示（コラム一覧・トップページの news-list と同じ書式に揃える）
+const fmtDot = (date) =>
+  `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
 
 // 記事の構造化データ。検索結果に公開日や著者が出やすくなります。
 const articleLd = {
@@ -59,6 +88,21 @@ const articleLd = {
   <section class="section">
     <div class="wrap prose">
       <Content />
+      {related.length > 0 && (
+        <div class="related-columns">
+          <h2>関連コラム</h2>
+          <ul class="news-list">
+            {related.map((r) => (
+              <li>
+                <a href={`/column/${r.id}/`}>
+                  <time datetime={r.data.date.toISOString().slice(0, 10)}>{fmtDot(r.data.date)}</time>
+                  <span>{r.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p style="margin-top:48px"><a href="/column/">← コラム一覧へ</a></p>
     </div>
   </section>
