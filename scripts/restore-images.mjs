@@ -8,7 +8,7 @@
  *
  * 写真を追加・差し替えたいときは、JPEGを base64 に変換した
  * 「<ファイル名>.b64」を scripts/assets/ に置いてください。
- * 例）pakutaso-dialogue.jpg → scripts/assets/pakutaso-dialogue.jpg.b64
+ * 例）consult-dialogue.jpg → scripts/assets/consult-dialogue.jpg.b64
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, basename } from 'node:path';

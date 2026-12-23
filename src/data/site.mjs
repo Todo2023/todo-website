@@ -145,20 +145,18 @@ export const site = {
   //      1枚あたり 幅1600px・300KB程度までを目安にしてください。
   // ---------------------------------------------------------------------
   photos: {
-    // 2026/12/10：最終形v1の正本（トド／Muse側）仕様により、会議室写真(top-meeting-room.jpg)は
-    // ゼロベースで廃止し、ぱくたそ（フリー素材）の対話写真に差し替え済み。
-    // 実ファイルはバイナリのままではリポジトリに入れられないため、
-    // scripts/assets/pakutaso-dialogue.jpg.b64（base64テキスト）として保存し、
+    // 2026/12/23：ぱくたその写真から、AI（ChatGPT）で生成したイメージ画像に差し替え。
+    // 実在の人物・担当者ではないので、credit の「AI生成」の表記は外さないこと。
+    // 実ファイルは scripts/assets/consult-dialogue.jpg.b64（base64テキスト）で保存し、
     // ビルド時に scripts/restore-images.mjs が public/images/ へ自動復元します。
-    // 出典ページ：https://www.pakutaso.com/20210443112post-34448.html
     hero: {
-      file: 'pakutaso-dialogue.jpg',
+      file: 'consult-dialogue.jpg',
       alt: '資料を示しながら、経営者と論点を整理する対話の場面',
       ratio: '3/2',
-      width: 800,
-      height: 533,
-      caption: '写真：資料を示しながら、経営者と論点を整理する対話の場面',
-      credit: '出典：ぱくたそ（フリー素材）',
+      width: 1200,
+      height: 800,
+      caption: '資料を示しながら、経営者と論点を整理する対話の場面',
+      credit: '画像：AI生成（イメージ）',
     },
     step1: { file: 'step-notebook.jpg', alt: 'ノートとペン', ratio: '4/3' },
     step2: { file: 'step-books.jpg', alt: '積んだ本とコーヒー', ratio: '4/3' },
