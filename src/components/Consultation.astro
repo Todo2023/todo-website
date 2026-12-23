@@ -4,19 +4,18 @@
  * トップページ・サービスページ・お問い合わせページで使い回しています。
  * 文章は src/data/site.mjs の consultation で変えられます。
  *
- * variant="dark" を渡すと濃紺の帯になります（最終形v1のCTA仕様。
- * 寸法は global.css の .consult スコープで正本値に統一しています）。
+ * 通常は淡グレーの帯。直前のセクションも淡グレーのときは
+ * variant="plain" を渡すと白地になり、帯どうしがつながらない。
  */
 import { site } from '../data/site.mjs';
 
-const { variant = 'light', showCta = true } = Astro.props;
+const { variant = 'tint', showCta = true } = Astro.props;
 const c = site.consultation;
-const isDark = variant === 'dark';
 ---
 
-<section class={isDark ? 'section section--dark consult' : 'section section--tint consult'}>
+<section class={variant === 'plain' ? 'section consult' : 'section section--tint consult'}>
   <div class="wrap">
-    <span class={isDark ? 'eyebrow eyebrow--on-dark' : 'eyebrow'}>{c.label}</span>
+    <span class="eyebrow">{c.label}</span>
     <h2>{c.title}</h2>
     <p class="lede">{c.lead}</p>
 

@@ -3,7 +3,7 @@
  * ロゴマーク。同じチェックマークを横にずらして2本重ね、
  * 交差部分が濃く沈む（mix-blend-mode: multiply）。
  * 色を変えたいときは、下の２つの stroke の値を変えてください。
- * 2026/12/7、最終形v1への統一にあわせ、紫・青から濃紺・金茶に変更しました。
+ * 2026/12/7、最終形v1への統一にあわせ、紫・青から濃紺・金茶に変更。2026/12/23、白ベース版v2で紫・濃紺に戻しました。
  */
 const { size = 34, title = '合同会社To do' } = Astro.props;
 
@@ -23,10 +23,10 @@ const CHECK = 'M18 50 L44 78 L96 20';
   <g stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
     <!--
       ヘッダーが白背景になったため（最終形v1の正本仕様）、
-      金茶と濃紺の2本を単純に重ねています（2026/12/10）。
+      紫と濃紺の2本を単純に重ねています（2026/12/10）。
     -->
-    <!-- 金茶のチェック（左にずらす） -->
-    <path d={CHECK} stroke="#A67C3D" transform="translate(-15 0)" />
+    <!-- 紫のチェック（紫を使うのはロゴだけ）（左にずらす） -->
+    <path d={CHECK} stroke="#6B2FA0" transform="translate(-15 0)" />
     <!-- 濃紺のチェック -->
     <path d={CHECK} stroke="#0E2A47" />
   </g>

@@ -7,7 +7,7 @@ import Photo from '../components/Photo.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// 「｜」で改行、「★」で囲んだ部分を金茶にするための分解。
+// 「｜」で改行、「★」で囲んだ部分を強調する（下に帯を敷く）ための分解。
 // 行ごとに [{ text, accent }] の形にして、下のテンプレートで組み立てます。
 const splitCopy = (text) =>
   text.split('｜').map((line) =>
@@ -38,13 +38,13 @@ const years = (period) => {
   return period.includes('現在') ? `${ys[0]} –` : `${ys[0]} – ${ys[1] ?? ''}`;
 };
 
-// サービスは、先頭の1件を主サービス（濃紺の帯カード）、残りを下段のグリッドに出す
+// サービスは、先頭の1件を主サービス（濃紺の枠つきカード）、残りを下段のグリッドに出す
 const mainService = site.serviceList[0];
 const subServices = site.serviceList.slice(1);
 ---
 
 <Base>
-  {/* 1. ヒーロー（濃紺の帯。写真は重ねない） */}
+  {/* 1. ヒーロー（白地に濃紺の文字。写真は重ねない） */}
   <section class="hero">
     <div class="wrap">
       <p class="hero__leadin">{site.hero.leadIn}</p>
@@ -52,7 +52,7 @@ const subServices = site.serviceList.slice(1);
         {splitCopy(site.hero.headline).map((line, i) => (
           <>
             {i > 0 && <br />}
-            {line.map((part) => (part.accent ? <em>{part.text}</em> : part.text))}
+            {line.map((part) => (part.accent ? <em>{part.text}</em> : part.text.split('／').map((t, k) => <>{k > 0 && <wbr />}{t}</>)))}
           </>
         ))}
       </h1>
@@ -124,8 +124,8 @@ const subServices = site.serviceList.slice(1);
     </div>
   </section>
 
-  {/* 4. 提供しているサービス（主サービスは濃紺の帯カード、その他は下段グリッドと破線枠） */}
-  <section class="section section--tint">
+  {/* 4. 提供しているサービス（主サービスは濃紺の枠つきカード、その他は下段グリッド） */}
+  <section class="section">
     <div class="wrap">
       <span class="eyebrow">Services</span>
       <h2>提供しているサービス</h2>
@@ -166,7 +166,7 @@ const subServices = site.serviceList.slice(1);
   </section>
 
   {/* 5. 代表（顔写真は載せず、経歴の一覧を信頼の材料にする） */}
-  <section class="section rep-sec">
+  <section class="section section--tint rep-sec">
     <div class="wrap">
       <span class="eyebrow">Representative</span>
       <h2>代表の経歴</h2>
@@ -205,7 +205,7 @@ const subServices = site.serviceList.slice(1);
 
   {/* 6. コラムとお知らせ（左右に並べる。スマホでは縦） */}
   {(columns.length > 0 || news.length > 0) && (
-    <section class="section section--tint reads">
+    <section class="section reads">
       <div class="wrap">
         {columns.length > 0 && (
           <div>
@@ -244,5 +244,5 @@ const subServices = site.serviceList.slice(1);
   )}
 
   {/* 7. 無料相談 */}
-  <Consultation variant="dark" />
+  <Consultation />
 </Base>
